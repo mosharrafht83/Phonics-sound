@@ -1,0 +1,120 @@
+name: Build Phonics APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      APP_ID: com.myname.phonicsapp
+      APP_NAME: Phonics উচ্চারণ
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.14.3'}
+      - name: Prepare & Build
+        run: |
+          python3 - << 'PYEOF'
+          import os,re,struct,textwrap,zlib
+          aid=os.environ["APP_ID"].strip()
+          anm=os.environ["APP_NAME"].strip()
+          pdir="app/src/main/java/"+aid.replace(".","/")
+          def w(p,t,c=True):
+            os.makedirs(os.path.dirname(p)or".",exist_ok=True)
+            open(p,"w",encoding="utf-8").write(textwrap.dedent(t).lstrip("\n")if c else t)
+          w("settings.gradle.kts",'pluginManagement{repositories{google();mavenCentral();gradlePluginPortal()}}\ndependencyResolutionManagement{repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS);repositories{google();mavenCentral()}}\nrootProject.name="PhonicsApp"\ninclude(":app")\n')
+          w("build.gradle.kts",'plugins{id("com.android.application") version "8.13.0" apply false\nid("org.jetbrains.kotlin.android") version "2.1.20" apply false}\n')
+          w("gradle.properties","org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\nandroid.nonTransitiveRClass=true\n")
+          w("app/proguard-rules.pro",f"-keepattributes *Annotation*\n-keepclassmembers class * {{ @android.webkit.JavascriptInterface <methods>; }}\n-keep class {aid}.MainActivity$Bridge {{ *; }}\n")
+          w("app/build.gradle.kts",f'''
+          plugins {{ id("com.android.application"); id("org.jetbrains.kotlin.android") }}
+          android {{
+            namespace = "{aid}"
+            compileSdk = 36
+            defaultConfig {{ applicationId = "{aid}"; minSdk = 24; targetSdk = 36; versionCode = 1; versionName = "1.0.0" }}
+            buildTypes {{ release {{ isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") }} }}
+            compileOptions {{ sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }}
+            kotlinOptions {{ jvmTarget = "17" }}
+          }}
+          dependencies {{
+            implementation("androidx.core:core-ktx:1.17.0")
+            implementation("androidx.appcompat:appcompat:1.7.1")
+            implementation("com.google.android.material:material:1.13.0")
+            implementation("androidx.activity:activity:1.11.0")
+          }}
+          ''')
+          w("app/src/main/AndroidManifest.xml",f'''
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+            <application android:allowBackup="true" android:icon="@mipmap/ic_launcher" android:label="{anm}" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+              <activity android:name=".MainActivity" android:configChanges="orientation|screenSize|keyboardHidden" android:exported="true">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          ''')
+          w(pdir+"/MainActivity.kt",'''
+          package __ID__
+          import android.annotation.SuppressLint
+          import android.graphics.Color
+          import android.os.*
+          import android.speech.tts.TextToSpeech
+          import android.view.ViewGroup
+          import android.webkit.*
+          import android.widget.FrameLayout
+          import androidx.activity.*
+          import androidx.appcompat.app.AppCompatActivity
+          import androidx.core.view.*
+          import java.util.Locale
+          class MainActivity:AppCompatActivity(),TextToSpeech.OnInitListener{
+            private lateinit var wv:WebView
+            private var tts:TextToSpeech?=null
+            @Volatile private var ready=false
+            private val h=Handler(Looper.getMainLooper())
+            @SuppressLint("SetJavaScriptEnabled")
+            override fun onCreate(b:Bundle?){
+              enableEdgeToEdge();super.onCreate(b)
+              tts=TextToSpeech(this,this)
+              val box=FrameLayout(this).apply{setBackgroundColor(Color.parseColor("#eef3f8"));layoutParams=ViewGroup.LayoutParams(-1,-1)}
+              wv=WebView(this).apply{
+                layoutParams=FrameLayout.LayoutParams(-1,-1)
+                settings.apply{javaScriptEnabled=true;domStorageEnabled=true;allowFileAccess=false;allowContentAccess=false;mediaPlaybackRequiresUserGesture=false}
+                webViewClient=WebViewClient();webChromeClient=WebChromeClient();addJavascriptInterface(Bridge(),"AndroidTTS")
+              }
+              box.addView(wv);setContentView(box)
+              ViewCompat.setOnApplyWindowInsetsListener(box){v,i->val s=i.getInsets(WindowInsetsCompat.Type.systemBars());v.setPadding(s.left,s.top,s.right,s.bottom);i}
+              wv.loadUrl("file:///android_asset/index.html")
+              onBackPressedDispatcher.addCallback(this,object:OnBackPressedCallback(true){
+                override fun handleOnBackPressed(){wv.evaluateJavascript("(function(){return typeof window.__goBack==='function'?window.__goBack():false})()"){r->if(r!="true"){isEnabled=false;onBackPressedDispatcher.onBackPressed()}}}
+              })
+            }
+            override fun onInit(st:Int){if(st==TextToSpeech.SUCCESS){val r=tts?.setLanguage(Locale.US);if(r==TextToSpeech.LANG_MISSING_DATA||r==TextToSpeech.LANG_NOT_SUPPORTED)tts?.setLanguage(Locale.ENGLISH);ready=true}}
+            inner class Bridge{
+              @JavascriptInterface fun isReady()=ready
+              @JavascriptInterface fun stop(){h.post{if(ready)tts?.stop()}}
+              @JavascriptInterface fun speak(t:String,rate:Float,q:Boolean){h.post{if(ready){tts?.setSpeechRate(rate.coerceIn(0.4f,1.5f));tts?.speak(t,if(q)TextToSpeech.QUEUE_ADD else TextToSpeech.QUEUE_FLUSH,null,""+System.currentTimeMillis())}}}
+            }
+            override fun onPause(){super.onPause();tts?.stop()}
+            override fun onDestroy(){tts?.stop();tts?.shutdown();wv.destroy();super.onDestroy()}
+          }
+          '''.replace("__ID__",aid))
+          src = "index.html" if os.path.exists("index.html") else next((f for f in os.listdir(".") if f.lower().endswith(".html")), None)
+          if not src: raise FileNotFoundError("index.html পাওয়া যায়নি!")
+          html=open(src,encoding="utf-8").read()
+          js='<script>(function(){var m=1,_m=window.menu;if(typeof _m=="function")window.menu=function(){m=1;try{cancelAnimationFrame(GR)}catch(e){}return _m.apply(this,arguments)};["start","end","readM","gameM","gameRun","alphaM","vowelM","triM"].forEach(function(n){var o=window[n];if(typeof o=="function")window[n]=function(){m=0;return o.apply(this,arguments)}});window.__goBack=function(){if(m)return false;try{cancelAnimationFrame(GR)}catch(e){}if(window.AndroidTTS)try{window.AndroidTTS.stop()}catch(e){}if(typeof window.menu=="function")window.menu();return true};var _s=window.say;window.say=function(a,sl){var l=[].concat(a).map(String);if(window.AndroidTTS&&window.AndroidTTS.isReady()){try{window.AndroidTTS.stop();l.forEach(function(t,k){window.AndroidTTS.speak(t,sl||k==0?0.65:0.88,k>0)});return}catch(e){}}if(typeof _s=="function")return _s.apply(this,arguments)}})();</script>'
+          if"AndroidTTS.isReady"not in html:html=re.sub(r"</body>",lambda x:js+"\n"+x.group(0),html,1,re.I)if re.search(r"</body>",html,re.I)else html+"\n"+js
+          w("app/src/main/assets/index.html",html,False)
+          def png(p):
+            os.makedirs(os.path.dirname(p),exist_ok=True)
+            if os.path.exists(p):return
+            raw=b"".join(b"\x00"+bytes((43,76,155))*192 for _ in range(192))
+            c=lambda t,d:struct.pack("!I",len(d))+t+d+struct.pack("!I",zlib.crc32(t+d)&0xffffffff)
+            open(p,"wb").write(b"\x89PNG\r\n\x1a\n"+c(b"IHDR",struct.pack("!IIBBBBB",192,192,8,2,0,0,0))+c(b"IDAT",zlib.compress(raw))+c(b"IEND",b""))
+          png("app/src/main/res/mipmap-xxhdpi/ic_launcher.png");png("app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png")
+          PYEOF
+      - run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: {name: Phonics-App-APK, path: app/build/outputs/apk/debug/app-debug.apk}
