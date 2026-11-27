@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b4c9b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Phonics"><title>Phonics উচ্চারণ অনুশীলন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#14213d;--mut:#5b6b85;--line:#cfd9e6;--hi:#f2a900;--ok:#1b8a5a;--okbg:#dff3ea;--bad:#c8372d;--badbg:#fbe4e1;--ac:#2b4c9b;--acfg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--card:#18223a;--ink:#e8eefb;--mut:#9fb0cc;--line:#2c3a5c;--hi:#f2b830;--ok:#58d39b;--okbg:#12362a;--bad:#ff8a7e;--badbg:#3b1c1a;--ac:#7fa2ff;--acfg:#0f1624}}
+:root[data-theme="dark"]{--bg:#0f1624;--card:#18223a;--ink:#e8eefb;--mut:#9fb0cc;--line:#2c3a5c;--hi:#f2b830;--ok:#58d39b;--okbg:#12362a;--bad:#ff8a7e;--badbg:#3b1c1a;--ac:#7fa2ff;--acfg:#0f1624}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg)}
+body{font-family:"Hind Siliguri",system-ui,sans-serif;color:var(--ink);line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:1.5rem;margin:8px 0 4px}p{margin:0 0 12px;color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+.menu button,.next,.again{display:block;width:100%;margin:8px 0;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;text-align:left}
+.menu button small{display:block;font-weight:400;color:var(--mut)}
+.next,.again.p{background:var(--ac);color:var(--acfg);border-color:var(--ac);text-align:center}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:.95rem}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.word{background:var(--card);border-radius:16px;padding:22px 10px;text-align:center;font-size:3rem;font-weight:700;letter-spacing:.04em;border:2px solid var(--line)}
+mark{background:var(--hi);color:#14213d;border-radius:6px;padding:0 3px}
+.spk{display:inline-block;margin:8px 6px 0 0;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:.95rem}
+.q{margin:14px 0 6px;font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{padding:14px 6px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:1.25rem;font-weight:600}
+.opts button.ok{background:var(--okbg);border-color:var(--ok)}.opts button.no{background:var(--badbg);border-color:var(--bad)}
+.fb{margin:14px 0;padding:14px;border-radius:12px;border-left:6px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.no{background:var(--badbg);border-color:var(--bad)}
+.fb b{font-size:1.1rem}.fb p{color:var(--ink);margin:6px 0 0}
+li{margin:6px 0}ul{padding-left:20px}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.em{font-size:4rem;line-height:1.1}.opts .em{font-size:2.2rem}.tg{display:flex;gap:8px;margin:10px 0}.tg button{flex:1;padding:12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600}.tg .on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}.spk.big{font-size:2.6rem;padding:12px 30px}body.kid .opts button{font-size:1.7rem;padding:24px 6px}body.kid .word{font-size:3.4rem}body>span{position:fixed;font-size:2rem;pointer-events:none;animation:fl 1.2s ease-out forwards}@keyframes fl{to{transform:translateY(-220px) rotate(40deg);opacity:0}}@media(prefers-reduced-motion:reduce){body>span{animation:none;opacity:0}}
+.chip{margin:6px 6px 0 0;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:1.1rem}.rc{background:var(--card);border-radius:14px;padding:12px;margin:10px 0;border:2px solid var(--line)}.rc .spk{margin:0 0 0 8px}#rw .em{font-size:2.4rem}
+.bl{position:absolute;top:0;height:72px;border:none;border-radius:50% 50% 45% 45%;font-size:1.3rem;font-weight:700;color:#14213d;box-shadow:inset -6px -6px 0 rgba(0,0,0,.1);padding:0 4px}.bl.ok{outline:4px solid var(--ok)}.bl.no{outline:4px solid var(--bad)}body.kid .bl{height:84px;font-size:1.6rem}
+</style></head><body><main id="app"></main>
+<script>
+const R=`d|sh|শ|ship,shop,fish,dish,shell,sheep,brush
+d|ch|চ|chair,chin,cheese,chicken,lunch,teach,beach
+d|th|থ / দ|thin,think,thumb,bath,three,this,mother
+d|ph|ফ|phone,photo,elephant,dolphin,alphabet,graph
+d|wh|হোয় / ওয়|whale,wheel,white,when,where,why,whistle
+d|ck|ক|clock,duck,sock,black,truck,back,neck
+d|ng|ঙ|ring,king,song,long,sing,wing,strong
+d|nk|ঙ্ক|bank,pink,think,drink,sink,thank,trunk
+d|kn|ন (k নীরব)|knee,knife,knock,know,knot,knight
+d|wr|র (w নীরব)|write,wrong,wrist,wrap,wrinkle,wreck
+d|gh|গ / ফ / নীরব|ghost,laugh,cough,night,high,enough
+d|qu|কোয়|queen,quiz,quick,quiet,question,square
+d|tch|চ|match,catch,watch,kitchen,witch,patch
+d|dge|জ|bridge,badge,fridge,edge,judge,hedge
+b|bl|ব্ল|black,blue,blow,blood,block,blind,blanket
+b|cl|ক্ল|clock,clap,clean,cloud,clay,class,climb
+b|fl|ফ্ল|flag,fly,flower,floor,flat,flame,flight
+b|gl|গ্ল|glass,glad,glue,globe,glow,glove
+b|pl|প্ল|plan,play,plate,plant,plum,please,plane
+b|sl|স্ল|sleep,slow,slide,slip,slim,slap,slice
+b|br|ব্র|bread,brush,bring,brother,brown,brave,brain
+b|cr|ক্র|crab,cry,cross,crown,cream,crow,crash
+b|dr|ড্র|drum,dress,drink,drive,dream,drop,draw
+b|fr|ফ্র|frog,fruit,friend,fresh,free,frame,front
+b|gr|গ্র|green,grass,grow,grapes,grey,grade,ground
+b|pr|প্র|pray,price,prince,present,pretty,print,proud
+b|tr|ট্র|tree,train,truck,try,trip,track,travel
+b|sc / sk|স্ক|scarf,school,skate,skin,sky,skirt,scale
+b|sm|স্ম|small,smile,smoke,smell,smart,smash
+b|sn|স্ন|snake,snow,snail,snack,sniff,sneeze
+b|sp|স্প|spoon,spider,spin,spell,sport,speak,space
+b|st|স্ট|star,stone,stand,stop,stamp,stair,storm
+b|sw|স্ওয়|swim,swing,sweet,swan,sweep,switch,sweater
+b|str|স্ট্র|street,strong,string,straw,stream,strike,stripe
+b|spr|স্প্র|spring,spray,spread,sprinkle,sprint,sprout
+b|scr|স্ক্র|scream,screen,scratch,screw,script,scrub
+b|spl|স্প্ল|split,splash,splendid,splinter,splat
+b|squ|স্কোয়|square,squirrel,squeeze,squid,squash,squeak
+b|thr|থ্র|three,throw,throat,thread,through,thrill
+e|nd|ন্ড|hand,sand,bond,friend,pond,wind,band
+e|nt|ন্ট|ant,tent,plant,paint,mint,hunt,went
+e|mp|ম্প|lamp,jump,camp,stamp,pump,lump,damp
+e|nk|ঙ্ক|bank,pink,think,drink,sink,thank,trunk
+e|st|স্ট|fast,nest,best,list,last,post,dust
+e|ft|ফ্ট|gift,lift,left,soft,raft,shift,drift
+e|lk / lt / ld|ল্ক / ল্ট / ল্ড|milk,silk,belt,melt,salt,gold,cold
+e|lp / lf|ল্প / ল্ফ|help,kelp,gulp,pulp,self,shelf,wolf
+e|sk|স্ক|desk,mask,task,ask,disk,risk,dusk
+e|rd / rk|র্ড / র্ক|bird,card,word,hard,yard,park,work
+e|rn / rt|র্ন / র্ট|corn,barn,burn,turn,horn,art,start
+v|a|অ্যা|ant,apple,bag,bat,hat,man
+v|ai|এই|paint,wait,snail,train,tail,mail,rain
+v|ay|এই|may,hay,away,play,say,stay,day
+v|a-e|এই|lake,cave,name,game,made,tape,cane
+v|eigh|এই|eight,weight,neighbour
+v|e|এ|net,hen,leg,bed,red,ten
+v|ee|ঈ|bee,feet,seed,sheep,queen,tree,green
+v|ea|ঈ|eat,meat,tea,sea,beach,leaf,dream
+v|ey|ঈ|key,monkey,donkey,turkey,valley,money
+v|y (ই)|ই|candy,city,family,sunny,happy,puppy
+v|i|ই|fish,ship,milk,pin,sit,six
+v|ie|আই|cried,tried,flies,pie,tie,lie
+v|igh|আই|sight,fight,flight,night,high,right
+v|y (আই)|আই|my,shy,spy,why,try,cry,dry,sky
+v|i-e|আই|bike,kite,five,nine,time,like,hide
+v|o|অ|top,fox,clock,dog,pot,box
+v|oa|ও|boat,toast,float,toad,coat,goat,soap
+v|ow|ও|low,blow,row,window,snow,grow,show
+v|o-e|ও|home,cone,rose,hole,rope,bone,nose
+v|u|আ|mud,jug,bug,bus,sun,duck
+v|oo|উ|moon,book,food,boot,zoo,school,spoon
+v|ue|ইউ / উ|due,rescue,blue,true,glue,clue
+v|ui|উ|suit,cruise,fruit,juice
+v|ew|ইউ|new,chew,dew,stew,few,grew,flew
+v|u-e|ইউ|cube,mute,cute,mule,tube,June,tune
+r|ar|আর (আ)|car,star,farm,park,card,shark,barn,jar,garden
+r|or|অর|fork,corn,horse,storm,short,sport,morning,north
+r|er|আর|her,fern,tiger,water,sister,farmer,butter
+r|ir|আর|bird,girl,shirt,first,dirt,skirt,circle
+r|ur|আর|turn,burn,nurse,purple,fur,hurt,church
+r|air|এয়ার|air,hair,chair,stairs,pair,fair,repair
+r|are|এয়ার|care,share,rare,square,scare,dare,bare
+r|ear|ইয়ার|ear,hear,dear,year,near,fear,clear
+r|eer|ইয়ার|deer,cheer,steer,career
+r|ore|ওর|more,store,shore,score,before,snore
+r|oar|ওর|roar,soar,boar,board
+r|our|ওর / আউয়ার|four,pour,your,course,hour,flour,sour
+o|oi|অয়|coin,oil,boil,soil,join,point,noise,voice
+o|oy|অয়|boy,toy,joy,enjoy,royal,soy
+o|ou|আউ|out,cloud,house,mouse,sound,round,ground,loud
+o|ow (আউ)|আউ|cow,now,how,down,town,brown,owl,flower
+o|aw|অ|saw,paw,draw,claw,yawn,lawn,straw
+o|au|অ|sauce,cause,pause,haunt,august,autumn,author
+o|oo (ছোট উ)|ছোট উ|book,good,foot,wood,cook,look,hook
+o|ce / ci / cy|স (নরম c)|face,rice,city,circle,cycle,pencil,fence,ice
+o|ge / gi / gy|জ (নরম g)|gem,giant,gym,page,cage,giraffe,orange
+o|mb|ম (b নীরব)|lamb,thumb,climb,comb,bomb,crumb
+f|tion|শন|action,station,nation,motion,lotion,vacation
+f|sion|ঝন / শন|vision,television,decision,mansion,invasion
+f|ture|চার|picture,nature,future,capture,creature,adventure
+f|le|ল|table,apple,little,candle,bottle,puzzle,turtle
+f|ed|ড / ট / ইড|jumped,played,wanted,helped,opened,needed,washed
+f|ing|ইং|playing,reading,singing,jumping,eating,running
+f|ly|লি|slowly,quickly,badly,lovely,friendly,daily
+f|er (শেষে)|আর|teacher,farmer,player,singer,worker,painter
+s|kn|ন (k নীরব)|knee,knife,knock,know,knot,knight,knit,knew
+s|wr|র (w নীরব)|write,wrong,wrist,wrap,wreck,wrinkle
+s|gn|ন (g নীরব)|sign,gnat,gnome,design,foreign,reign
+s|mb|ম (b নীরব)|lamb,thumb,climb,comb,bomb,crumb
+s|bt|ট (b নীরব)|doubt,debt,subtle
+s|lk|ক (l নীরব)|walk,talk,chalk,stalk
+s|lm / lf|ম / ফ (l নীরব)|calm,palm,half,calf,salmon
+s|ould|উড (l নীরব)|could,would,should
+s|stle / sten|স (t নীরব)|castle,whistle,listen,fasten,wrestle
+s|h (নীরব)|অর্ধ h নীরব|hour,honest,heir,honour
+s|gu (u নীরব)|গ (u নীরব)|guess,guitar,guide,guard,guest
+s|s (নীরব)|স নীরব|island,aisle,isle
+s|w (নীরব)|w নীরব|answer,sword,two`;
+const D=R.split("\n").map(l=>{const[c,p,b,w]=l.split("|");return{c,p,b,w:w.split(",")}});
+const X={"d|sh":"shed,shin,sheet,fresh","d|ch":"chain,cheek,chimp,bench","d|th":"thing,teeth,both,north","d|ph":"orphan,telephone,dolphin","d|wh":"whip,whisker,whiskers","d|ck":"pack,pocket,jacket,ticket","d|ng":"rang,sang,lung,bang","d|nk":"tank,sunk,honk","d|kn":"knead,knuckle,kneel","d|wr":"wrench,wring,wrinkle","d|gh":"bought,fight,sight,eight","d|qu":"request,liquid,quack","d|tch":"ditch,butcher,pitcher","d|dge":"pledge,nudge,smudge","b|bl":"blade,blush,blame","b|cl":"claw,cliff,clam","b|fl":"flap,flip,fling,flock","b|gl":"glider,glaze,gloom","b|pl":"plank,plow,player","b|sl":"slug,slam,slept,slush","b|br":"broom,bride,brook,brag","b|cr":"crib,crumb,crust,crawl","b|dr":"drag,drip,drown,drill","b|fr":"frost,frown,fridge","b|gr":"grab,grape,grill,grumpy","b|pr":"press,prison,princess","b|tr":"trick,trunk,trash,tray","b|sc / sk":"skunk,scoop,skull,sketch","b|sm":"smog,smock,smirk","b|sn":"sneak,snob,snip","b|sp":"spare,spill,spoil,spark","b|st":"stool,stuck,steam,stew","b|sw":"swept,swirl,swap,sway","b|str":"strand,stray,stride","b|spr":"sprig,sprung","b|scr":"scrape,scribble,scrawny","b|spl":"splice,splotch","b|squ":"squat,squeal,squirm","b|thr":"thrift,thrush,thrown","e|nd":"mind,send,pound,second","e|nt":"pint,sent,dent,count","e|mp":"ramp,tramp,swamp,stump","e|nk":"mink,plank,honk","e|st":"mist,cast,vest,twist","e|ft":"sift,tuft,cleft","e|lk / lt / ld":"hilt,quilt,wilt,mild,sold","e|lp / lf":"yelp,scalp,golf,calf","e|sk":"flask,brisk,whisk","e|rd / rk":"lord,stork,cord,perk","e|rn / rt":"worn,sort,fort,learn","v|a":"cap,jam,map,sad","v|ai":"pail,pain,maid,gain","v|ay":"clay,tray,spray,gray","v|a-e":"face,gate,cake,snake","v|eigh":"sleigh,freight,eighty","v|e":"pen,web,jet,pet","v|ee":"deep,week,cheese","v|ea":"peach,team,clean,speak","v|ey":"hockey,jockey,chimney","v|y (ই)":"baby,bunny,funny,body","v|i":"lip,sip,big,hill","v|ie":"dried,fried,spies","v|igh":"tight,fright,might","v|y (আই)":"fly,fry,pry","v|i-e":"line,pipe,slide,smile","v|o":"hop,mop,log","v|oa":"load,foam,coach,groan","v|ow":"bowl,crow,flow,throw","v|o-e":"joke,smoke,stove,those","v|u":"cup,nut,hug,rug","v|oo":"tooth,broom,pool,roof","v|ue":"argue,value,statue,cue","v|ui":"bruise,recruit","v|ew":"blew,crew,drew,screw","v|u-e":"huge,flute,prune,rude"};
+D.forEach(e=>{const k=X[e.c+"|"+e.p];if(k)e.w.push(...k.split(",").filter(x=>!e.w.includes(x)))});
+const EM={ship:"🚢",fish:"🐟",sheep:"🐑",shell:"🐚",brush:"🪥",shirt:"👕",chair:"🪑",cheese:"🧀",chicken:"🐔",beach:"🏖️",church:"⛪",phone:"📱",elephant:"🐘",dolphin:"🐬",whale:"🐳",wheel:"🛞",clock:"⏰",duck:"🦆",sock:"🧦",truck:"🚚",ring:"💍",king:"🤴",monkey:"🐒",bank:"🏦",knee:"🦵",write:"✍️",ghost:"👻",queen:"👸",witch:"🧙",bridge:"🌉",fridge:"🧊",blue:"🔵",cloud:"☁️",flag:"🚩",flower:"🌸",glass:"🥛",glove:"🧤",plane:"✈️",plant:"🌱",sleep:"😴",crab:"🦀",crown:"👑",drum:"🥁",dress:"👗",frog:"🐸",fruit:"🍎",grapes:"🍇",tree:"🌳",train:"🚆",star:"⭐",smile:"😊",snake:"🐍",snow:"❄️",snail:"🐌",spoon:"🥄",spider:"🕷️",swan:"🦢",skate:"⛸️",three:"3️⃣",bread:"🍞",brain:"🧠",present:"🎁",street:"🏘️",sprout:"🌱",screen:"🖥️",splash:"💦",squirrel:"🐿️",hand:"🖐️",tent:"⛺",lamp:"💡",nest:"🪺",gift:"🎁",milk:"🥛",wolf:"🐺",mask:"😷",bird:"🐦",corn:"🌽",ant:"🐜",rain:"🌧️",hay:"🌾",lake:"🏞️",eight:"8️⃣",bed:"🛏️",bee:"🐝",tea:"🍵",key:"🔑",candy:"🍬",pie:"🥧",night:"🌙",sky:"🌤️",bike:"🚲",dog:"🐕",boat:"⛵",home:"🏠",bus:"🚌",moon:"🌙",stew:"🍲",tune:"🎵",flew:"🕊️",fox:"🦊",book:"📖",sun:"☀️",juice:"🧃",goat:"🐐",soap:"🧼",nose:"👃",bone:"🦴",leg:"🦵",feet:"🦶",window:"🪟",shop:"🏪",shark:"🦈",thumb:"👍",tooth:"🦷",mother:"👩",bath:"🛁",photo:"📷",graph:"📈",black:"⚫",sing:"🎤",wing:"🪽",spring:"🌷",swing:"🎠",knight:"🛡️",knot:"🪢",knock:"🚪",wrap:"🎀",wrist:"⌚",laugh:"😂",cough:"🤧",quiz:"❓",kitchen:"🍳",badge:"🏅",judge:"⚖️",blood:"🩸",block:"🧱",clap:"👏",clean:"🧹",climb:"🧗",clown:"🤡",fly:"🪰",flame:"🔥",globe:"🌍",plate:"🍽️",slide:"🛝",brown:"🟤",cry:"😢",cream:"🍦",crow:"🐦",dream:"💭",drink:"🥤",drop:"💧",draw:"✏️",friend:"🧑‍🤝‍🧑",grass:"🌿",pray:"🙏",trip:"🧳",scarf:"🧣",school:"🏫",smoke:"💨",smell:"👃",snack:"🍿",spin:"🌀",sport:"⚽",space:"🚀",stone:"🪨",stamp:"📮",storm:"⛈️",swim:"🏊",sweet:"🍬",string:"🧵",straw:"🥤",sprint:"🏃",scream:"😱",screw:"🔩",square:"🟦",squid:"🦑",thread:"🧵",paint:"🎨",mint:"🌿",camp:"🏕️",sink:"🚰",gold:"🥇",cold:"🥶",salt:"🧂",help:"🆘",card:"🃏",fork:"🍴",horn:"📯",apple:"🍎",bag:"👜",bat:"🦇",hat:"🎩",man:"🧑",mail:"📧",nail:"💅",tail:"🐕",name:"📛",game:"🎮",cave:"🕳️",weight:"⚖️",net:"🥅",hen:"🐔",red:"🔴",ten:"🔟",seed:"🌱",meat:"🥩",leaf:"🍃",donkey:"🫏",turkey:"🦃",honey:"🍯",money:"💰",happy:"😀",family:"👪",sunny:"🌞",puppy:"🐶",pin:"📌",six:"6️⃣",tie:"👔",spy:"🕵️",kite:"🪁",five:"5️⃣",nine:"9️⃣",hide:"🙈",top:"🔝",pot:"🍲",box:"📦",coat:"🧥",toad:"🐸",road:"🛣️",toast:"🍞",row:"🚣",show:"🎭",grow:"🌱",hole:"🕳️",rope:"🪢",bug:"🐛",boot:"🥾",zoo:"🦓",food:"🍔",suit:"🤵",cruise:"🚢",new:"🆕",cube:"🧊",mute:"🔇",cute:"🥰",rule:"📏",dew:"💧",car:"🚗",farm:"🚜",jar:"🫞",horse:"🐴",tiger:"🐯",water:"💧",girl:"👧",nurse:"🧑‍⚕️",purple:"🟣",hair:"💇",stairs:"🪜",pair:"👯",ear:"👂",deer:"🦌",cheer:"📣",store:"🏪",roar:"🦁",four:"4️⃣",hour:"🕐",coin:"🪙",oil:"🛢️",boy:"👦",toy:"🧸",house:"🏠",mouse:"🐭",cow:"🐄",owl:"🦉",town:"🏘️",saw:"🪚",paw:"🐾",sauce:"🥫",pencil:"✏️",ice:"🧊",cycle:"🚴",gem:"💎",gym:"🏋️",giraffe:"🦒",orange:"🍊",lamb:"🐑",wood:"🪵",cook:"🧑‍🍳",look:"👀",foot:"🦶",station:"🚉",television:"📺",picture:"🖼️",nature:"🌿",candle:"🕯️",bottle:"🍼",puzzle:"🧩",turtle:"🐢",sign:"🪧",comb:"🪮",walk:"🚶",palm:"🌴",castle:"🏰",guitar:"🎸",island:"🏝️",two:"2️⃣",sword:"⚔️",gnome:"🧙",listen:"👂",half:"🌓"};
+const emo=w=>EM[w]?`<div class="em">${EM[w]}</div>`:"";
+const $=s=>document.getElementById(s),app=$("app"),rnd=a=>a[Math.random()*a.length|0],shuf=a=>a.map(x=>[Math.random(),x]).sort((m,n)=>m[0]-n[0]).map(x=>x[1]);
+const valid=(l,w)=>D.some(e=>e.p==l&&e.w.includes(w));
+let kid=false,ear=false,streak=0,pool=D,Q=[],i=0,score=0,miss=[],cur;
+let VO=[];function lv(){try{VO=speechSynthesis.getVoices()}catch(e){}}lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
+function note(){if(!$("nt")){const d=document.createElement("div");d.id="nt";d.className="fb no";d.textContent="এই ব্রাউজারে ইংরেজি উচ্চারণ চালু নেই। Chrome বা Safari-তে খুলুন এবং ফোনের ভলিউম ও Text-to-speech সেটিং দেখুন।";app.prepend(d)}}
+function say(a,slow){if(!("speechSynthesis"in window)||typeof SpeechSynthesisUtterance=="undefined"){note();return}
+ const s=speechSynthesis;try{lv();s.cancel();s.resume()}catch(e){}
+ setTimeout(()=>{try{[].concat(a).forEach((t,k)=>{const u=new SpeechSynthesisUtterance(t),v=VO.find(x=>/^en[-_]US/i.test(x.lang))||VO.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;u.lang=v?v.lang:"en-US";u.rate=slow||k==0?.6:.85;s.speak(u)})}catch(e){note()}},80)}
+function hl(w,e){const parts=e.p.replace(/ \(.*\)/,"").split("/").map(s=>s.trim());
+ for(const q of parts){if(q.includes("-")){const m=new RegExp(q[0]+"."+q[2]).exec(w);if(m)return w.slice(0,m.index)+"<mark>"+q[0]+"</mark>"+w[m.index+1]+"<mark>"+q[2]+"</mark>"+w.slice(m.index+3)}
+  else{const k="ef".includes(e.c)?w.lastIndexOf(q):w.indexOf(q);if(k>=0)return w.slice(0,k)+"<mark>"+q+"</mark>"+w.slice(k+q.length)}}
+ return w}
+function menu(){const m=[["all","সব একসাথে","সব ধরনের প্রশ্ন"],["d","Consonant Digraphs","sh, ch, th, ph, ck ..."],["b","Blends","bl, br, st, str, spr ..."],["e","শব্দের শেষের Blends","nd, nt, mp, st, ft ..."],["v","Vowel Sounds","ai, ee, igh, oa, oo ..."],["r","R-controlled Sounds","ar, or, er, ir, ur, air, ear ..."],["o","Diphthongs ও বিশেষ ধ্বনি","oi, oy, ou, aw, নরম c/g ..."],["f","শব্দের শেষের অংশ","tion, ture, le, ed, ing, ly ..."],["s","Silent Letters (নীরব অক্ষর)","kn, wr, gn, mb, lk, bt ..."]];
+ app.innerHTML=`<h1>Phonics উচ্চারণ অনুশীলন 🎈</h1><p>শব্দ দেখে বা শুনে সঠিক বানান-অংশটি বেছে নাও। ভুল হলে সঠিক ধ্বনি ও উচ্চারণ শোনানো হবে।</p><div class="tg"><button data-t="k" class="${kid?"on":""}">🧒 ছোটদের মোড</button><button data-t="e" class="${ear?"on":""}">👂 শুনে বাছাই</button></div><div class="menu">${m.map(x=>`<button data-c="${x[0]}">${x[1]}<small>${x[2]}</small></button>`).join("")}</div><button class="again p" id="gm">🎈 বেলুন গেম</button><button class="again p" id="rd">📖 রিডিং মোড</button><button class="again p" id="ab">🔤 A–Z Alphabet Sounds</button><button class="again p" id="vb">🅰️ Short & Long Vowels</button><button class="again p" id="tb">🔠 Trigraph Sounds</button><button class="again" id="tt">🔊 শব্দ পরীক্ষা করো</button><p>শব্দ না শোনা গেলে ফোনের ভলিউম ও Text-to-speech (Google) সেটিং দেখুন, অথবা Chrome/Safari-তে খুলুন।</p>`;
+ app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>start(b.dataset.c));app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(b.dataset.t=="k")kid=!kid;else ear=!ear;menu()});$("gm").onclick=()=>gameM();$("rd").onclick=()=>readM("d");$("ab").onclick=alphaM;$("vb").onclick=vowelM;$("tb").onclick=triM;$("tt").onclick=()=>say("hello, sound is working")}
+function start(c,list){pool=c=="all"?D:D.filter(e=>e.c==c);const kp=kid?pool.filter(e=>e.w.some(x=>EM[x])):pool;document.body.classList.toggle("kid",kid);Q=list||Array.from({length:10},()=>{const e=rnd(kp);return{e,w:rnd(kid?e.w.filter(x=>EM[x]):e.w)}});i=0;score=0;miss=[];streak=0;show()}
+function show(){ear?showE():showV()}
+function showV(){cur=Q[i];const{e,w}=cur;
+ const labels=[...new Set(pool.map(x=>x.p))],opts=shuf([e.p,...shuf(labels.filter(l=>!valid(l,w))).slice(0,kid?1:3)]);
+ app.innerHTML=`<div class="top"><span>প্রশ্ন ${i+1} / ${Q.length}</span><span>⭐ ${score} 🔥 ${streak}</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+ <div class="word" id="w">${emo(w)}${w}</div><button class="spk" id="s1">🔊 শব্দটি শোনো</button>
+ <p class="q">এই শব্দে কোন অংশটি আলাদা ধ্বনি তৈরি করে?</p><div class="opts">${opts.map(o=>`<button data-o="${o}">${o.replace(/ \(.*\)/,"")}${o.includes("(")?`<small> ${o.match(/\(.*\)/)[0]}</small>`:""}</button>`).join("")}</div><div id="fb"></div>`;
+ $("s1").onclick=()=>say(w);say(w);
+ app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pick(b.dataset.o))}
+function pick(l){ear?pickE(l):pickV(l)}
+function pickV(l){const{e,w}=cur,ok=valid(l,w);
+ app.querySelectorAll("[data-o]").forEach(b=>{b.disabled=true;if(valid(b.dataset.o,w))b.classList.add("ok");else if(b.dataset.o==l)b.classList.add("no")});
+ $("w").innerHTML=emo(w)+hl(w,D.find(x=>x.p==(valid(l,w)?l:e.p)&&x.w.includes(w))||e);
+ const last=i==Q.length-1;let h;
+ fun(ok);if(ok){score++;h=`<div class="fb ok"><b>✓ ${rnd(["দারুণ!","সাবাশ!","চমৎকার!","দুর্দান্ত!"])}</b><p><b>${l}</b> = ${D.find(x=>x.p==l).b} ধ্বনি</p></div>`;say(w)}
+ else{miss.push(cur);const we=D.find(x=>x.p==l),ex=we.w.filter(x=>x!=w)[0];
+  h=`<div class="fb no"><b>${kid?"আরেকটু হলেই হতো! 💪":"✗ ভুল হয়েছে"}</b><p>সঠিক উত্তর: <b>${e.p}</b> — উচ্চারণ হয় <b>${e.b}</b> ধ্বনির মতো (${w})</p><p>তুমি বেছেছ <b>${l}</b> (${we.b}) — এটি আছে ${we.w.slice(0,3).join(", ")} শব্দে।</p></div>
+  <button class="spk" id="s2">🔊 ${w} ধীরে</button><button class="spk" id="s3">🔊 ${ex} (তুমি যা বেছেছ)</button>`;say([w,w])}
+ $("fb").innerHTML=h+`<button class="next p again" id="n">${last?"ফলাফল দেখো":"পরের প্রশ্ন"}</button>`;
+ if($("s2")){$("s2").onclick=()=>say(w,1);$("s3").onclick=()=>say(ex,1)}
+ $("n").onclick=()=>{if(last)end();else{i++;show()}}}
+function end(){app.innerHTML=`<h1>${score/Q.length>.8?"🏆":score/Q.length>.5?"🌟":"🌱"} ${score} / ${Q.length} সঠিক</h1><p>${miss.length?"নিচের শব্দগুলো আবার অনুশীলন করো:":"চমৎকার! কোনো ভুল হয়নি।"}</p>
+ ${miss.length?`<ul>${miss.map((m,k)=>`<li><button class="spk" data-k="${k}">🔊</button><b>${hl(m.w,m.e).replace(/<\/?mark>/g,x=>x[1]=="/"?"</b>":"<b style='color:var(--bad)'>")}</b> — ${m.e.p.replace(/ \(.*\)/,"")} = ${m.e.b}</li>`).join("")}</ul>`:""}
+ ${miss.length?`<button class="again p" id="r">শুধু ভুলগুলো আবার</button>`:""}<button class="again" id="m">নতুন রাউন্ড</button>`;
+ app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>say(miss[b.dataset.k].w,1));
+ if($("r"))$("r").onclick=()=>start("all",shuf(miss.slice()));$("m").onclick=menu}
+function beep(f){try{window.ac=window.ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}catch(x){}}
+function fun(ok){streak=ok?streak+1:0;beep(ok?700:180);if(ok)for(let k=0;k<10;k++){const s=document.createElement("span");s.textContent=rnd(["🎉","⭐","🎈","✨","🌟"]);s.style.left=Math.random()*90+"vw";s.style.top=50+Math.random()*30+"vh";document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
+function showE(){cur=Q[i];const{e,w}=cur;
+ const oth=shuf(pool.filter(x=>x.p!=e.p).flatMap(x=>x.w)).filter(x=>x!=w&&!valid(e.p,x)&&(!kid||EM[x])).slice(0,kid?1:3),opts=shuf([w,...oth]);
+ app.innerHTML=`<div class="top"><span>প্রশ্ন ${i+1} / ${Q.length}</span><span>⭐ ${score} 🔥 ${streak}</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="word"><button class="spk big" id="s1">🔊</button><p>শুনে সঠিক শব্দটি বেছে নাও</p></div><div class="opts" style="margin-top:14px">${opts.map(o=>`<button data-o="${o}">${emo(o)}${o}</button>`).join("")}</div><div id="fb"></div>`;
+ $("s1").onclick=()=>say(w);say(w);app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pick(b.dataset.o))}
+function pickE(o){const{e,w}=cur,ok=o==w,last=i==Q.length-1,p=e.p.replace(/ \(.*\)/,"");
+ app.querySelectorAll("[data-o]").forEach(b=>{b.disabled=true;if(b.dataset.o==w)b.classList.add("ok");else if(b.dataset.o==o)b.classList.add("no")});
+ fun(ok);let h;
+ if(ok){score++;h=`<div class="fb ok"><b>✓ ${rnd(["দারুণ!","সাবাশ!","চমৎকার!","দুর্দান্ত!"])}</b><p>${hl(w,e)} — <b>${p}</b> = ${e.b} ধ্বনি</p></div>`;say(w)}
+ else{miss.push(cur);h=`<div class="fb no"><b>${kid?"আরেকটু হলেই হতো! 💪":"✗ ভুল হয়েছে"}</b><p>সঠিক শব্দ: <b>${hl(w,e)}</b> — <b>${p}</b> = ${e.b} ধ্বনি</p><p>তুমি বেছেছ: ${o}</p></div><button class="spk" id="s2">🔊 ${w} (সঠিক)</button><button class="spk" id="s3">🔊 ${o} (তুমি যা বেছেছ)</button>`;say([w,w])}
+ $("fb").innerHTML=h+`<button class="next p again" id="n">${last?"ফলাফল দেখো":"পরের প্রশ্ন"}</button>`;
+ if($("s2")){$("s2").onclick=()=>say(w,1);$("s3").onclick=()=>say(o,1)}
+ $("n").onclick=()=>{if(last)end();else{i++;show()}}}
+function readM(c){const L=D.filter(e=>e.c==c),T=[["d","Digraphs"],["b","Blends"],["e","শেষের Blends"],["v","Vowels"],["r","R-controlled"],["o","Diphthongs"],["f","শেষের অংশ"],["s","Silent"]];
+ app.innerHTML=`<button class="again" id="bk">← ফিরে যাও</button><h1>📖 রিডিং মোড</h1><p>শব্দে চাপ দিলে উচ্চারণ শোনা যাবে।</p><div class="tg" style="flex-wrap:wrap">${T.map(t=>`<button data-r="${t[0]}" class="${t[0]==c?"on":""}">${t[1]}</button>`).join("")}</div><div class="word" id="rw" style="position:sticky;top:0;z-index:2;font-size:2.4rem">শব্দ বেছে নাও</div>${L.map((e,n)=>`<div class="rc"><b style="font-size:1.3rem">${e.p.replace(/ \(.*\)/,"")}</b> = ${e.b} <button class="spk" data-a="${n}">🔊 সব শুনি</button><div>${e.w.map(w=>`<button class="chip" data-n="${n}" data-w="${w}">${EM[w]||""} ${w}</button>`).join("")}</div></div>`).join("")}`;
+ $("bk").onclick=menu;
+ app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>readM(b.dataset.r));
+ app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const e=L[b.dataset.n],w=b.dataset.w;$("rw").innerHTML=emo(w)+hl(w,e);say(w,1)});
+ app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>say(L[b.dataset.a].w.slice(0,8)))}
+let GB=0,GR=0;
+function gameM(){const T=[["all","সব"],["d","Digraph"],["b","Blend"],["e","শেষের Blend"],["v","Vowel"],["r","R-sound"],["o","Diphthong"],["f","শেষের অংশ"],["s","Silent"]];
+ app.innerHTML=`<button class="again" id="bk">← ফিরে যাও</button><h1>🎈 বেলুন গেম</h1><p>শব্দ দেখো বা শোনো, তারপর সঠিক ধ্বনির বেলুনটি ফাটাও। বেলুন ওপরে পৌঁছে গেলে বা ভুল বেলুনে চাপ দিলে একটি ❤️ যাবে (মোট ৩টি)। ভুল হলে সঠিক উচ্চারণ শোনানো হবে। ছোটদের মোড ও শুনে বাছাই মোড এখানেও কাজ করে।</p><div class="tg" style="flex-wrap:wrap">${T.map(t=>`<button data-g="${t[0]}">${t[1]}</button>`).join("")}</div><p>সেরা স্কোর: ${GB}</p>`;
+ $("bk").onclick=menu;app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>gameRun(b.dataset.g))}
+function gameRun(c){const P=c=="all"?D:D.filter(e=>e.c==c),KP=kid?P.filter(e=>e.w.some(x=>EM[x])):P;
+ let lives=3,sc=0,rd=0,st=0,busy=false,cw,ce,B=[];cancelAnimationFrame(GR);document.body.classList.toggle("kid",kid);
+ app.innerHTML=`<div class="top"><span id="gl">❤️❤️❤️</span><span id="gs">⭐ 0</span></div><div class="word" id="gw" style="margin-top:8px;font-size:2.4rem"></div><button class="spk" id="gp">🔊 আবার শোনো</button><button class="spk" id="q">✕ বন্ধ</button><div id="fd" style="position:relative;height:50vh;margin-top:8px;overflow:hidden;border-radius:16px;background:linear-gradient(#bfe3ff,#eaf6ff)"></div><div id="fb"></div>`;
+ $("q").onclick=()=>{cancelAnimationFrame(GR);gameM()};$("gp").onclick=()=>say(cw);
+ const upd=()=>{$("gl").textContent="❤️".repeat(Math.max(lives,0))||"💔";$("gs").textContent="⭐ "+sc};
+ function over(){cancelAnimationFrame(GR);GB=Math.max(GB,sc);app.innerHTML=`<h1>${sc>=100?"🏆":sc>=50?"🌟":"🌱"} ${sc} পয়েন্ট</h1><p>সেরা: ${GB}</p><button class="again p" id="r">আবার খেলো</button><button class="again" id="m">মেনু</button>`;$("r").onclick=()=>gameRun(c);$("m").onclick=menu}
+ function lose(o,b){busy=true;st=0;lives--;upd();beep(180);const ok=B.find(x=>valid(x.b.dataset.o,cw));if(ok)ok.b.classList.add("ok");if(b)b.classList.add("no");
+  $("fb").innerHTML=`<div class="fb no"><b>সঠিক: ${hl(cw,ce)}</b><p><b>${ce.p.replace(/ \(.*\)/,"")}</b> = ${ce.b} ধ্বনি</p></div>`;say([cw,cw]);setTimeout(lives>0?nxt:over,2400)}
+ function hit(o,b){if(busy)return;if(!valid(o,cw)){lose(o,b);return}
+  busy=true;st++;sc+=10+Math.min(st,5)*2;upd();b.textContent="💥";fun(true);say(cw);setTimeout(nxt,900)}
+ function nxt(){busy=false;rd++;$("fb").innerHTML="";const e=rnd(KP),w=rnd(kid?e.w.filter(x=>EM[x]):e.w);ce=e;cw=w;
+  const labels=[...new Set(P.map(x=>x.p))],opts=shuf([e.p,...shuf(labels.filter(l=>!valid(l,w))).slice(0,kid?2:3)]);
+  $("gw").innerHTML=ear?"👂 শুনে বেছে নাও":emo(w)+w;say(w);
+  const fd=$("fd"),H=fd.clientHeight,sp=(.7+Math.min(sc,200)/130)*(kid?.75:1);fd.innerHTML="";
+  B=opts.map((o,k)=>{const b=document.createElement("button");b.className="bl";b.textContent=o.replace(/ \(.*\)/,"");b.dataset.o=o;b.style.left=k*(100/opts.length)+2+"%";b.style.width=100/opts.length-4+"%";b.style.background=`hsl(${(k*70+rd*45)%360},75%,72%)`;b.onclick=()=>hit(o,b);fd.appendChild(b);return{b,y:H+Math.random()*60,ph:Math.random()*6}});
+  cancelAnimationFrame(GR);
+  const loop=()=>{if(!busy){B.forEach(x=>{x.y-=sp;x.b.style.transform=`translate(${Math.sin(x.y/30+x.ph)*6}px,${x.y}px)`});if(B.some(x=>x.y<-80)){lose("",null);return}}GR=requestAnimationFrame(loop)};loop()}
+ nxt()}
+
+const ALPHA=[
+["A","অ্যা","apple","🍎"],["B","ব্","ball","⚽"],["C","ক্","cat","🐱"],["D","ড্","dog","🐶"],
+["E","এ","egg","🥚"],["F","ফ্","fish","🐟"],["G","গ্","goat","🐐"],["H","হ্","hat","🎩"],
+["I","ই","igloo","🏠"],["J","জ্","jam","🍓"],["K","ক্","kite","🪁"],["L","ল্","lion","🦁"],
+["M","ম্","moon","🌙"],["N","ন্","nest","🪺"],["O","অ","octopus","🐙"],["P","প্","pen","🖊️"],
+["Q","ক্‌ও","queen","👑"],["R","র্","rabbit","🐰"],["S","স্","sun","☀️"],["T","ট্","top","🔝"],
+["U","আ","umbrella","☂️"],["V","ভ্","van","🚐"],["W","ওয়্","web","🕸️"],["X","ক্স","box","📦"],
+["Y","ইয়্","yes","👍"],["Z","জ্","zoo","🦓"]];
+function alphaM(){
+ app.innerHTML=`<button class="again" id="bk">← ফিরে যাও</button><h1>🔤 A–Z Alphabet Sounds</h1><p>প্রতিটি অক্ষরে চাপ দিলে অক্ষরের নাম ও উদাহরণ শব্দের উচ্চারণ শুনতে পাবে।</p><div class="opts">${ALPHA.map(a=>`<button data-a="${a[0]}"><div class="em">${a[3]}</div><b>${a[0]} ${a[0].toLowerCase()}</b><small>${a[1]} · ${a[2]}</small></button>`).join("")}</div>`;
+ $("bk").onclick=menu;app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=ALPHA.find(x=>x[0]===b.dataset.a);say([a[0],a[2]])});
+}
+const VOWELS=[
+["Short A","অ্যা","cat, hat, bag, map","cat"],["Long A","এই","cake, name, rain, play","cake"],
+["Short E","এ","bed, pen, red, ten","bed"],["Long E","ঈ","me, these, feet, green","feet"],
+["Short I","ই","sit, pin, fish, milk","fish"],["Long I","আই","bike, time, five, night","bike"],
+["Short O","অ","hot, dog, box, clock","dog"],["Long O","ও","home, nose, boat, snow","boat"],
+["Short U","আ","sun, cup, bus, duck","sun"],["Long U","ইউ / উ","cube, cute, mule, blue","cube"]];
+function vowelM(){
+ app.innerHTML=`<button class="again" id="bk">← ফিরে যাও</button><h1>🅰️ Short & Long Vowels</h1><p>Short vowel ও Long vowel-এর শব্দ পড়ো এবং শুনে অনুশীলন করো।</p>${VOWELS.map((v,i)=>`<div class="rc"><b style="font-size:1.25rem">${v[0]}</b> — ${v[1]}<p style="margin:5px 0">${v[2]}</p><button class="spk" data-v="${i}">🔊 শব্দগুলো শুনি</button></div>`).join("")}`;
+ $("bk").onclick=menu;app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>say(VOWELS[+b.dataset.v][2].split(", ").map(x=>x.trim())));
+}
+const TRI=[
+["tch","চ","watch, catch, match, kitchen"],["dge","জ","bridge, badge, judge, fridge"],
+["igh","আই","night, light, right, high"],["air","এয়ার","chair, hair, fair, stairs"],
+["ear","ইয়ার","hear, dear, near, clear"],["ore","ওর","more, store, shore, before"],
+["ure","ইউর / উর","pure, cure, secure, picture"]
+];
+function triM(){
+ app.innerHTML=`<button class="again" id="bk">← ফিরে যাও</button><h1>🔠 Trigraph Sounds</h1><p>তিনটি অক্ষর মিলে তৈরি হওয়া সাধারণ sound pattern অনুশীলন করো।</p>${TRI.map((t,i)=>`<div class="rc"><b style="font-size:1.5rem">${t[0]}</b> = ${t[1]}<p style="margin:5px 0">${t[2]}</p><button class="spk" data-tri="${i}">🔊 শুনি</button></div>`).join("")}`;
+ $("bk").onclick=menu;app.querySelectorAll("[data-tri]").forEach(b=>b.onclick=()=>say(TRI[+b.dataset.tri][2].split(", ").map(x=>x.trim())));
+}
+
+menu();
+</script></body></html>
